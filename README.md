@@ -1,7 +1,7 @@
 # Server API 2.2091 (Beta Port)
 
-> **Beta port for Geometry Dash 2.2091 on Android.**
-> Community port of the original Server API mod, updated for GD 2.2091 and Geode 6.1.0 with universal Android ARM support. Expect rough edges. Back up your save data before using a beta build.
+> **Beta port for Geometry Dash 2.2091 on Android and Windows.**
+> Community port of the original Server API mod, updated for GD 2.2091 and Geode 6.1.0 with universal Android and Windows support. Expect rough edges. Back up your save data before using a beta build.
 
 Server API is the mod that actually switches where Geometry Dash sends its online requests. Other mods (such as GDPS Switcher) register a private server URL with Server API, and Server API rewrites game requests from the built-in Boomlings servers to that server. It also provides the `ServerAPIEvents` API used by those mods.
 
@@ -11,7 +11,7 @@ Version: **v4.1.1** (`km7dev.server_api`)
 
 - Geometry Dash **2.2091**
 - Geode **6.1.0**
-- Android **ARM32 or ARM64**: the `.geode` in `finished-mod/` is a universal build containing both `android32.so` and `android64.so`, and the loader picks the right one for your device
+- Android **ARM32 or ARM64**, or **Windows x64**: the `.geode` in `finished-mod/` is one universal build containing `android32.so`, `android64.so`, and the Windows `.dll`, and the loader picks the right binary for your platform
 
 ## Installation
 
@@ -43,9 +43,10 @@ Requires the Geode CLI and SDK 6.1.0 and the Android NDK.
 ```sh
 geode build -p android32 --config Minisizerel
 geode build -p android64 --config Minisizerel
+geode build -p windows --config Minisizerel
 
-# Merge both ABIs into one universal .geode
-geode package merge <android32.geode> <android64.geode>
+# Merge all platform builds into one universal .geode
+geode package merge <android32.geode> <android64.geode> <windows.geode>
 ```
 
 The sources in this repo are the exact ones used to build the `.geode` file in `finished-mod/`.
