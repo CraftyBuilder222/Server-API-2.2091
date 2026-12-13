@@ -11,11 +11,11 @@ Version: **v4.1.1** (`km7dev.server_api`)
 
 - Geometry Dash **2.2091**
 - Geode **6.1.0**
-- Android **ARM32 or ARM64**, or **Windows x64**: the `.geode` in `finished-mod/` is one universal build containing `android32.so`, `android64.so`, and the Windows `.dll`, and the loader picks the right binary for your platform
+- Android **ARM32 or ARM64**, or **Windows x64**: the downloadable Release `.geode` is one universal build containing `android32.so`, `android64.so`, and the Windows `.dll`, and the loader picks the right binary for your platform
 
 ## Installation
 
-1. Download `km7dev.server_api.geode` from `finished-mod/` in this repo or from the Releases page and install it.
+1. Download `km7dev.server_api.geode` from the Releases page and install it.
 2. If you use GDPS Switcher, install it afterwards from its own repo: https://github.com/hutchingd/GDPS-Switcher-2.2091
 
 ## Usage (for mod developers)
@@ -49,7 +49,7 @@ geode build -p windows --config Minisizerel
 geode package merge <android32.geode> <android64.geode> <windows.geode>
 ```
 
-The sources in this repo are the exact ones used to build the `.geode` file in `finished-mod/`.
+The sources in this repo are the exact ones used to build the Release `.geode` files.
 
 ## Credits
 
