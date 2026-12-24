@@ -17,15 +17,9 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          - name: Windows
-            os: windows-latest
-            target: Win64
-          - name: Android32
-            os: ubuntu-latest
-            target: Android32
-          - name: Android64
-            os: ubuntu-latest
-            target: Android64
+          - name: iOS
+            os: macos-15
+            target: iOS
     runs-on: ${{ matrix.config.os }}
     steps:
       - uses: actions/checkout@v4
@@ -50,21 +44,3 @@ jobs:
         with:
           name: universal-geode
           path: ${{ steps.build.outputs.build-output }}
-
-  release:
-    name: Release
-    needs: [package]
-    if: startsWith(github.ref, 'refs/tags/')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: universal-geode
-          path: dist
-
-      - uses: softprops/action-gh-release@v2
-        with:
-          prerelease: true
-          files: dist/*.geode
